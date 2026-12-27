@@ -34,6 +34,8 @@ func interactive() {
 			{"Validate a TOTP code", "with a ± drift window"},
 			{"New secret + otpauth URI", "random base32 + QR-ready URI"},
 			{"Inspect otpauth:// URI", "decode fields + live code"},
+			{"Live TOTP (watch)", "code + countdown, refreshes each second"},
+			{"Accounts file", "all current codes, authenticator-style"},
 		})
 		switch strings.ToLower(c) {
 		case "1":
@@ -46,6 +48,10 @@ func interactive() {
 			doGenSecret()
 		case "5":
 			doParseURI()
+		case "6":
+			doWatch()
+		case "7":
+			doAccounts()
 		case "h", "help", "?":
 			tuiHelp()
 		case "0", "00", "q", "exit", "":

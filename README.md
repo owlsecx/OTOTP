@@ -9,11 +9,11 @@ RFC 6238 / 4226 · otpauth URIs · SHA1/256/512 · scriptable</p>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Go-1.22%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Go 1.22+"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OTOTP/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OTOTP/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -44,6 +44,8 @@ I needed a local TOTP/HOTP tool for lab accounts without phoning home. I wanted 
 
 - **TOTP and HOTP** generate and validate
 - **otpauth URI** build and parse round-trip
+- **Live watch** — continuous TOTP with a countdown (`--watch`)
+- **Multi-account** — current codes for every entry in a file, optionally live (`--accounts FILE [--watch]`)
 - Scriptable quiet mode for lab workflows
 - Interactive menu and built-in self-test
 - Standard library only — one static binary, fully offline
@@ -60,7 +62,7 @@ I needed a local TOTP/HOTP tool for lab accounts without phoning home. I wanted 
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OTOTP` from the
-[v1.0 release](https://github.com/owlsecx/OTOTP/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/OTOTP/releases/tag/v2.0.0):
 
 ```bash
 chmod +x OTOTP
@@ -97,6 +99,12 @@ OTOTP --gen --issuer OWL --account alice
 
 # decode an otpauth:// URI and print a live code
 OTOTP --parse 'otpauth://totp/OWL:alice?secret=JBSWY3DPEHPK3PXP&issuer=OWL'
+
+# live code with a countdown (Ctrl-C to stop)
+OTOTP --watch --secret JBSWY3DPEHPK3PXP
+
+# codes for every account in a file (add --watch for live)
+OTOTP --accounts accounts.txt --watch
 ```
 
 Run `OTOTP` with no flags for the interactive menu. `--help` lists every flag.

@@ -106,6 +106,8 @@ func runDemo() {
 func main() {
 	var (
 		fTOTP  = flag.Bool("totp", false, "")
+		fWatch = flag.Bool("watch", false, "")
+		fAccts = flag.String("accounts", "", "")
 		fHOTP  = flag.Bool("hotp", false, "")
 		fVal   = flag.String("validate", "", "")
 		fGen   = flag.Bool("gen", false, "")
@@ -141,6 +143,10 @@ func main() {
 	case *fDemo:
 		runDemo()
 		return
+	case *fAccts != "":
+		os.Exit(cliAccounts(*fAccts, *fWatch))
+	case *fWatch:
+		os.Exit(cliWatch(*fSecret, *fAlgo, *fDigits, *fPeriod))
 	case *fTOTP:
 		os.Exit(cliTOTP(*fSecret, *fAlgo, *fDigits, *fPeriod, *fQuiet))
 	case *fHOTP:
